@@ -1,3 +1,5 @@
+export const CV = '/assets/cv/haitam-tedbir-cv-fr.pdf'
+
 export const nav = [
   { id: 'home', label: 'Accueil', icon: 'home' },
   { id: 'apropos', label: 'À propos', icon: 'user' },
@@ -37,6 +39,7 @@ export const rows = [
     tags: ['healthtech', 'web'],
     screens: true,
     gallery: [
+      { type: 'video', src: '/assets/caresync/demo.mp4', preview: '/assets/caresync/apercu.mp4', poster: '/assets/caresync/poster.jpg', label: 'Démo vidéo' },
       { type: 'image', src: '/assets/caresync/dashboard.jpg', label: "Vue d'ensemble & KPI" },
       { type: 'image', src: '/assets/caresync/portail-patient.jpg', label: 'Portail Patient Externe' },
       { type: 'image', src: '/assets/caresync/stock-medicaments.jpg', label: 'Stock médicaments' },
@@ -86,20 +89,22 @@ export const rows = [
     cta: 'Explorer la segmentation IRM',
   },
   {
-    cat: 'Entrepreneuriat & produit digital',
+    cat: 'Robotique, marque & expérience digitale',
     tags: ['web'],
-    contain: true,
+    screens: true,
     gallery: [
-      { type: 'video', src: '/assets/darlunch/motion.mp4', poster: '/assets/darlunch/poster.jpg', label: 'Film de marque' },
-      { type: 'image', src: '/assets/darlunch/menu-semaine.jpg', label: 'Menu de la semaine' },
-      { type: 'image', src: '/assets/darlunch/site.png', label: 'Site officiel' },
+      { type: 'video', src: '/assets/maxis/film.mp4', preview: '/assets/maxis/apercu.mp4', poster: '/assets/maxis/poster.jpg', label: 'Film MAXIS' },
+      { type: 'image', src: '/assets/maxis/site.webp', label: 'Site web' },
+      { type: 'image', src: '/assets/maxis/application.png', label: 'Application mobile', portrait: true },
+      { type: 'image', src: '/assets/maxis/gamme.webp', label: 'La gamme de robots' },
+      { type: 'video', src: '/assets/maxis/film-complet.mp4', poster: '/assets/maxis/poster-complet.jpg', label: 'Présentation complète (10 min)' },
     ],
     bullets: [
-      'Livraison de repas faits maison pour étudiants, à tarif accessible (39 DH)',
-      "Identité visuelle, site web vitrine et supports digitaux conçus de A à Z",
-      'Menus hebdomadaires rotatifs et stratégie d’acquisition digitale',
+      'Stratégie marketing et repositionnement d’une marque marocaine vers la robotique',
+      'Site web immersif et application de pilotage en français, arabe et anglais',
+      'Film de présentation en motion design',
     ],
-    cta: 'Visiter darlunch.ma',
+    cta: 'Découvrir MAXIS',
   },
 ]
 

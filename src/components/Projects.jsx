@@ -2,6 +2,7 @@ import SpinStar from './SpinStar'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import BlurText from './BlurText'
+import LazyVideo from './LazyVideo'
 import { filters, rows } from '../lib/data'
 import { projects } from '../lib/projects'
 import { EASE_EXPO, EASE_SHARP, Magnetic, SPRING_SNAPPY, VIEWPORT } from '../lib/motion'
@@ -157,6 +158,9 @@ function Modal({ index, start, onClose }) {
           {p.link && (
             <a href={p.link} target="_blank" rel="noreferrer" className="pill bg-ink text-white hover:bg-accent">Voir le projet en ligne ↗</a>
           )}
+          {p.appLink && (
+            <a href={p.appLink} target="_blank" rel="noreferrer" className="pill border border-line bg-white text-ink hover:bg-ink hover:text-white">Ouvrir l’application ↗</a>
+          )}
           {p.presentationLink && (
             <a href={p.presentationLink} target="_blank" rel="noreferrer" className="pill border border-line bg-white text-ink hover:bg-ink hover:text-white">Présentation détaillée →</a>
           )}
@@ -226,14 +230,9 @@ function Row({ r, i, onOpen }) {
                 className="group relative block h-full w-full overflow-hidden bg-[#f4f5f9]"
               >
                 {isVideo && k === 0 ? (
-                  <video
-                    src={it.src}
+                  <LazyVideo
+                    src={it.preview ?? it.src}
                     poster={it.poster}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
@@ -242,7 +241,7 @@ function Row({ r, i, onOpen }) {
                     alt={`${p.title} — ${it.label ?? `aperçu ${k + 1}`}`}
                     loading="lazy"
                     className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 ${
-                      r.contain ? 'object-contain' : r.screens ? 'object-cover object-top' : 'object-cover object-center'
+                      it.portrait ? 'bg-[#0b1230] object-contain py-3' : r.contain ? 'object-contain' : r.screens ? 'object-cover object-top' : 'object-cover object-center'
                     }`}
                   />
                 )}
@@ -265,6 +264,14 @@ function Row({ r, i, onOpen }) {
             <Magnetic strength={0.2}>
               <a href={p.link} target="_blank" rel="noreferrer" className="pill group bg-accent text-white shadow-md hover:bg-ink">
                 Démo live
+                <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+              </a>
+            </Magnetic>
+          )}
+          {p.appLink && (
+            <Magnetic strength={0.2}>
+              <a href={p.appLink} target="_blank" rel="noreferrer" className="pill group bg-ink text-white shadow-md hover:bg-accent">
+                Démo app
                 <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
               </a>
             </Magnetic>

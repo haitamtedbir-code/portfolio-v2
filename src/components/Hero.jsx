@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import FaceMesh from './FaceMesh'
 import Socials from './Socials'
-import { ArrowRight, Sparkle } from 'lucide-react'
+import { ArrowRight, Download, Sparkle } from 'lucide-react'
 import { goTo } from '../lib/scroll'
+import { CV } from '../lib/data'
 import { EASE_EXPO, Magnetic } from '../lib/motion'
 
 function Line({ children, delay, className = '' }) {
@@ -26,6 +27,7 @@ const domains = [
   ['02', 'Portails hospitaliers & web', 'projet-1'],
   ['03', 'Data science & systèmes logiques', 'projet-2'],
   ['04', 'Produits digitaux & UX', 'projet-3'],
+  ['05', 'Curriculum Vitae (PDF)', null],
 ]
 
 export default function Hero() {
@@ -79,8 +81,9 @@ export default function Hero() {
       <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-y-0 right-0 w-full md:w-[72%]">
         <motion.div style={{ x: imgX, y: imgYm }} className="absolute -inset-10">
           <motion.img
-            src="/assets/portrait-hero.png"
+            src="/assets/portrait-hero.webp"
             alt="Haitam Tedbir"
+            fetchPriority="high"
             initial={{ opacity: 0, scale: 1.12 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.9, delay: 0.45, ease: EASE_EXPO }}
@@ -103,9 +106,9 @@ export default function Hero() {
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pb-28 pt-20 md:px-10 md:pb-28">
+      <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pb-28 pt-20 md:px-10 md:pb-24 md:pt-14">
         {/* Barre haute : carte MediNOTE */}
-        <div className="md:flex md:justify-end">
+        <div className="md:absolute md:right-10 md:top-20 md:z-20">
           <Magnetic strength={0.18}>
             <motion.a
               href="https://medinoteai.netlify.app/"
@@ -133,7 +136,7 @@ export default function Hero() {
         {/* Titre */}
         <motion.h1
           style={{ y: titleY, x: titleX, opacity: fade }}
-          className="cond my-auto pt-8 font-display text-[clamp(4.2rem,min(13.5vw,16vh),13rem)] font-extrabold leading-[0.8] tracking-[-0.01em]"
+          className="cond my-auto pt-8 md:pt-0 font-display text-[clamp(4.2rem,min(13.5vw,16vh),13rem)] font-extrabold leading-[0.8] tracking-[-0.01em]"
         >
           <Line delay={0.65}><span className="text-white">Data,</span></Line>
           <Line delay={0.78}><span className="grad-text">Code</span></Line>
@@ -172,7 +175,7 @@ export default function Hero() {
           </motion.div>
 
           <div className="md:text-right">
-            <ul className="mb-6 space-y-2">
+            <ul className="mb-6 space-y-2 md:mb-5">
               {domains.map(([n, label, id], i) => (
                 <motion.li
                   key={n}
@@ -183,7 +186,7 @@ export default function Hero() {
                   <motion.button
                     whileHover={{ x: -6 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    onClick={() => goTo(id)}
+                    onClick={() => (id ? goTo(id) : window.open(CV, '_blank', 'noopener'))}
                     className="group inline-flex items-baseline gap-3 font-display text-[clamp(1.2rem,1.8vw,1.9rem)] font-medium leading-none text-white/85 transition-colors hover:text-white"
                   >
                     <span className="font-mono text-sm text-accent transition-transform duration-300 group-hover:scale-110">({n})</span>
@@ -195,6 +198,21 @@ export default function Hero() {
                 </motion.li>
               ))}
             </ul>
+            <div className="flex flex-wrap items-stretch gap-3 md:justify-end md:gap-4">
+            <Magnetic strength={0.22}>
+              <motion.a
+                href={CV}
+                download="CV-Haitam-Tedbir.pdf"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.45, duration: 0.85, ease: EASE_EXPO }}
+                whileTap={{ scale: 0.96 }}
+                className="group inline-flex h-12 items-center gap-3 rounded-[4px] border border-white/25 bg-ink/60 px-5 text-sm font-semibold text-white transition-colors duration-300 hover:border-accent hover:bg-accent"
+              >
+                Télécharger mon CV
+                <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+              </motion.a>
+            </Magnetic>
             <Magnetic strength={0.22}>
               <motion.button
                 initial={{ opacity: 0, y: 20 }}
@@ -202,14 +220,15 @@ export default function Hero() {
                 transition={{ delay: 1.55, duration: 0.85, ease: EASE_EXPO }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => goTo('contact')}
-                className="group inline-flex items-stretch bg-white text-ink shadow-xl"
+                className="group inline-flex h-12 items-stretch overflow-hidden rounded-[4px] bg-white text-ink shadow-xl"
               >
-                <span className="px-5 py-3.5 text-sm font-semibold">Démarrer un échange</span>
+                <span className="flex items-center px-5 text-sm font-semibold">Démarrer un échange</span>
                 <span className="grid w-12 place-items-center bg-accent text-white transition-colors duration-300 group-hover:bg-ink">
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
                 </span>
               </motion.button>
             </Magnetic>
+            </div>
           </div>
         </div>
       </div>

@@ -13,13 +13,16 @@ const N = services.length
 const RISE = 0.1          // part du scroll utilisée pour la montée d'une scène
 const LEN = 0.7 / N       // durée du dévoilement d'une scène
 
+// Un flou nul coûte quand même un calque : on le retire dès qu'il n'est plus visible
+const useBlur = (v) => useTransform(v, (b) => (b < 0.1 ? 'none' : `blur(${b.toFixed(1)}px)`))
+
 function Ch({ c, i, n, r }) {
   const s = 0.08 + (i / n) * 0.3
   const t = useTransform(r, [s, s + 0.1], [0, 1])
   const y = useTransform(t, [0, 1], [18, 0])
   const bl = useTransform(t, [0, 1], [14, 0])
-  const filter = useMotionTemplate`blur(${bl}px)`
-  return <motion.span style={{ opacity: t, y, filter }} className="inline-block will-change-[filter,transform]">{c}</motion.span>
+  const filter = useBlur(bl)
+  return <motion.span style={{ opacity: t, y, filter }} className="inline-block ">{c}</motion.span>
 }
 
 function Title({ text, r }) {
@@ -51,7 +54,7 @@ function StripPair({ st, i, src, r }) {
   const y = useTransform(t, [0, 1], [60, 0])
   const bl = useTransform(t, [0, 1], [14, 0])
   const cl = useTransform(t, [0, 1], [100, 0])
-  const filter = useMotionTemplate`blur(${bl}px)`
+  const filter = useBlur(bl)
   const clipPath = useMotionTemplate`inset(${cl}% 0 0 0)`
   const col = { left: `${(i / n) * 100}%`, width: `${100 / n - 0.8}%` }
   const bottom = st.a + st.h
@@ -59,14 +62,14 @@ function StripPair({ st, i, src, r }) {
   return (
     <>
       <motion.div className="absolute overflow-hidden bg-line will-change-transform" style={{ ...col, top: `${st.a * 100}%`, height: `${st.h * 100}%`, ...shared }}>
-        <img src={src} alt="" loading="lazy" draggable={false} onError={fallback} className="absolute max-w-none object-cover"
+        <img src={src} alt="" loading="lazy" decoding="async" draggable={false} onError={fallback} className="absolute max-w-none object-cover"
           style={{ width: `${n * 100}%`, height: `${100 / st.h}%`, left: `${-i * 100}%`, top: `${-(st.a / st.h) * 100}%` }} />
       </motion.div>
       <motion.div aria-hidden="true" className="pointer-events-none absolute will-change-transform"
         style={{ ...col, top: `${bottom * 100}%`, height: `${HR * 100}%`, ...shared }}>
         <div className="absolute inset-0 -scale-y-100 overflow-hidden [filter:blur(3px)]"
           style={{ WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,.5), transparent 92%)', maskImage: 'linear-gradient(to top, rgba(0,0,0,.5), transparent 92%)' }}>
-          <img src={src} alt="" loading="lazy" draggable={false} onError={fallback} className="absolute max-w-none object-cover"
+          <img src={src} alt="" loading="lazy" decoding="async" draggable={false} onError={fallback} className="absolute max-w-none object-cover"
             style={{ width: `${n * 100}%`, height: `${100 / HR}%`, left: `${-i * 100}%`, top: `${-((bottom - HR) / HR) * 100}%` }} />
         </div>
       </motion.div>
@@ -79,7 +82,7 @@ function Bullet({ t, j, r }) {
   const p = useTransform(r, [s, s + 0.12], [0, 1])
   const x = useTransform(p, [0, 1], [-14, 0])
   const bl = useTransform(p, [0, 1], [10, 0])
-  const filter = useMotionTemplate`blur(${bl}px)`
+  const filter = useBlur(bl)
   return (
     <motion.li style={{ opacity: p, x, filter }} className="flex items-start gap-4 text-[clamp(1.05rem,1.45vw,1.45rem)] leading-snug text-ink/70">
       <SpinStar className="mt-[0.2em] h-[1.1em] w-[1.1em]" delay={j * 0.12} />
@@ -98,18 +101,21 @@ function Scene({ s, i, P }) {
   const ex = (i + 1) / N - RISE
   const blurPx = useTransform(P, last ? [2, 3] : [ex, ex + RISE], [0, 16])
   const opacity = useTransform(P, last ? [2, 3] : [ex, ex + RISE], [1, 0.3])
-  const filter = useMotionTemplate`blur(${blurPx}px)`
+  const filter = useBlur(blurPx)
+
+  // Une scène pas encore montée, ou entièrement recouverte par la suivante, n'est pas dessinée
+  const visibility = useTransform(P, (v) => ((!first && v <= a - RISE) || (!last && v >= ex + RISE) ? 'hidden' : 'visible'))
 
   const lineX = useTransform(r, [0.02, 0.55], [0, 1])
   const lab = useTransform(r, [0, 0.06], [0, 1])
   const labBlur = useTransform(r, [0, 0.06], [8, 0])
-  const labFilter = useMotionTemplate`blur(${labBlur}px)`
+  const labFilter = useBlur(labBlur)
   const idx = useTransform(r, [0.05, 0.15], [0, 1])
   const para = useTransform(r, [0.82, 0.95], [0, 1])
   const paraY = useTransform(r, [0.82, 0.95], [14, 0])
 
   return (
-    <motion.div style={{ y: first ? 0 : rise, filter, opacity, zIndex: i + 1 }} className="absolute inset-0 bg-paper will-change-transform">
+    <motion.div style={{ y: first ? 0 : rise, filter, opacity, visibility, zIndex: i + 1 }} className="absolute inset-0 bg-paper will-change-transform">
       <div className="wrap h-full pt-[clamp(5.2rem,12.5vh,8rem)]">
         <div className="relative flex items-baseline justify-between pb-4">
           <motion.span style={{ opacity: lab, filter: labFilter }} className="font-mono text-[13px] uppercase tracking-[0.14em] text-ink/60">{s.label}</motion.span>

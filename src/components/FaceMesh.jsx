@@ -9,7 +9,7 @@ export default function FaceMesh() {
     const cv = ref.current
     const ctx = cv.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     const S = 34
     let w = 0, h = 0, raf = 0, visible = true
     let stars = []

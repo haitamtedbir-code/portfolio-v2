@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Phone, Download } from 'lucide-react'
 import { goTo } from '../lib/scroll'
 import { jobs } from '../lib/career'
 import { projects } from '../lib/projects'
 import { EASE_EXPO, EASE_SHARP, Magnetic, VIEWPORT } from '../lib/motion'
+import { CV } from '../lib/data'
 
 function Counter({ to, suffix = '' }) {
   const ref = useRef(null)
@@ -186,11 +187,12 @@ export default function About() {
             Architecture logicielle propre, données Python/SQL et interfaces pensées pour le terrain : je rends le développement{' '}
             <strong className="font-semibold text-ink">simple, fiable et mesurable.</strong>
           </motion.p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Magnetic strength={0.2}>
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => goTo('projets')}
-              className="group mt-9 inline-flex items-center gap-4 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-medium text-white shadow-lg transition-colors hover:bg-ink/90"
+              className="group inline-flex items-center gap-4 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-medium text-white shadow-lg transition-colors hover:bg-ink/90"
             >
               Voir mes projets
               <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-accent transition-transform duration-300 group-hover:translate-x-1">
@@ -198,6 +200,20 @@ export default function About() {
               </span>
             </motion.button>
           </Magnetic>
+          <Magnetic strength={0.2}>
+            <motion.a
+              whileTap={{ scale: 0.96 }}
+              href={CV}
+              download="CV-Haitam-Tedbir.pdf"
+              className="group inline-flex items-center gap-4 rounded-full border border-line bg-white py-2 pl-7 pr-2 text-base font-medium text-ink shadow-sm transition-colors hover:border-ink"
+            >
+              Télécharger mon CV
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-y-0.5">
+                <Download className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+            </motion.a>
+          </Magnetic>
+          </div>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
 import BlurText from './BlurText'
-import { modes } from '../lib/data'
+import { CV, modes } from '../lib/data'
 import { EASE_EXPO, Magnetic, SPRING_SNAPPY, VIEWPORT } from '../lib/motion'
 
 export default function Contact() {
@@ -11,7 +11,7 @@ export default function Contact() {
   const m = modes[mode]
 
   const copy = () => {
-    navigator.clipboard?.writeText('contact@haitamtedbir.com')
+    navigator.clipboard?.writeText('haitam.tedbir@gmail.com')
     setCopied(true)
     setTimeout(() => setCopied(false), 2200)
   }
@@ -134,7 +134,7 @@ export default function Contact() {
                 onClick={copy}
                 className="mt-6 flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-left text-sm transition-colors hover:border-ink"
               >
-                <span>✉ contact@haitamtedbir.com</span>
+                <span>✉ haitam.tedbir@gmail.com</span>
                 <span className="flex items-center gap-1.5 font-mono text-xs text-muted" aria-live="polite">
                   {copied ? (
                     <>
@@ -152,11 +152,14 @@ export default function Contact() {
               <a href="https://medinoteai.netlify.app/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm underline-offset-4 transition-colors hover:text-accent hover:underline">
                 ↗ Voir MediNOTE AI
               </a>
+              <a href={CV} target="_blank" rel="noreferrer" className="ml-5 mt-4 inline-block text-sm underline-offset-4 transition-colors hover:text-accent hover:underline">
+                ↗ Voir mon CV (PDF)
+              </a>
               <p className="mt-2 text-sm text-muted">Grand Casablanca, Maroc</p>
             </div>
 
             <Magnetic strength={0.18} className="w-full">
-              <a href="mailto:contact@haitamtedbir.com" className="pill group mt-8 flex w-full justify-between bg-ink pr-2 text-white shadow-md hover:bg-accent">
+              <a href="mailto:haitam.tedbir@gmail.com" className="pill group mt-8 flex w-full justify-between bg-ink pr-2 text-white shadow-md hover:bg-accent">
                 Envoyer un message
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>

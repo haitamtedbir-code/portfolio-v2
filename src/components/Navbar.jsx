@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Briefcase, FolderOpen, GraduationCap, House, Layers, Mail, User } from 'lucide-react'
 import { goTo } from '../lib/scroll'
 import { nav } from '../lib/data'
@@ -24,8 +24,6 @@ function Clock() {
 export default function Navbar() {
   const [active, setActive] = useState('home')
   const [point] = useState(randomCasablancaPoint)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.25 })
 
   useEffect(() => {
     const els = nav.map((n) => document.getElementById(n.id)).filter(Boolean)
@@ -39,8 +37,6 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-accent shadow-[0_0_12px_rgba(232,98,44,0.8)]" />
-
       {/* En-tête persistant */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
@@ -85,7 +81,7 @@ export default function Navbar() {
         transition={{ duration: 0.95, delay: 0.65, ease: EASE_EXPO }}
         className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
       >
-        <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#14141a]/85 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl [scrollbar-width:none]">
+        <div className="flex max-w-full items-center gap-0.5 overflow-x-auto md:gap-1 rounded-full border border-white/15 bg-[#14141a]/85 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl [scrollbar-width:none]">
           {nav.map((n) => {
             const Icon = icons[n.icon]
             const on = active === n.id
@@ -97,7 +93,7 @@ export default function Navbar() {
                 whileTap={{ scale: 0.95 }}
                 onClick={(e) => { e.preventDefault(); setActive(n.id); goTo(n.id) }}
                 aria-current={on ? 'true' : undefined}
-                className={`relative flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-semibold transition-colors md:px-4 ${
+                className={`relative flex shrink-0 items-center gap-2 rounded-full px-2 py-2.5 text-[13px] font-semibold transition-colors md:px-4 md:text-sm ${
                   on ? 'text-ink' : 'text-white/60 hover:text-white'
                 }`}
               >

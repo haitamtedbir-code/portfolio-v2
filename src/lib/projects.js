@@ -44,18 +44,20 @@ export const projects = [
     presentationLink: '/projects/segmentation-irm/index.html'
   },
   {
-    index: '/04 · PRODUIT & ENTREPRENEURIAT',
-    title: 'DarLunch',
-    subtitle: 'Service de livraison de repas faits maison pour étudiants à 39 DH.',
-    img: '/assets/darlunch/menu.jpg',
-    desc: 'DarLunch apporte le goût du fait maison aux étudiants et aux actifs de Casablanca et Mohammedia, avec un plat différent chaque jour, livré frais le midi.',
+    index: '/04 · ROBOTIQUE & MARQUE INNOVANTE',
+    title: 'MAXIS',
+    subtitle: 'Des produits d’entretien aux robots de nettoyage intelligents : stratégie, film, site web et application.',
+    img: '/assets/maxis/gamme.webp',
+    desc: 'MAXIS Smart Clean imagine le nouveau chapitre d’une marque marocaine née en 2001 : une gamme de robots de nettoyage autonomes pour les foyers, les hôtels, les centres commerciaux et les entreprises. Le projet réunit la stratégie marketing, le film de présentation, un site web immersif et une application de pilotage. Projet réalisé avec Walid Mekkran.',
     points: [
-      'Conception de l’identité visuelle, du logo et du site web responsive.',
-      'Création d’un menu hebdomadaire inspiré de la cuisine marocaine, proposé à 39 DH par repas.',
-      'Production du film de marque et de supports visuels cohérents avec l’identité DarLunch.',
-      'Site officiel et commande directe par WhatsApp.'
+      'Site web avec scène 3D : le robot cartographie, nettoie puis retourne à sa base au fil du défilement.',
+      'Application de pilotage : démarrage, modes aspiration et lavage, carte, programmes et entretien.',
+      'Interfaces disponibles en français, arabe et anglais.',
+      'Présentation de la gamme R1, R1 Station et Pro S1, du particulier au professionnel.',
+      'Film de présentation en motion design : marché, ciblage, positionnement et marketing mix.'
     ],
-    tags: ['Branding', 'Web Design', 'HTML/CSS/JS', 'Food', 'Produit'],
-    link: 'https://darlunch.ma'
+    tags: ['Stratégie marketing', 'Branding', 'Web Design', 'UI/UX mobile', '3D', 'Motion design', 'Robotique'],
+    link: 'https://agent-6b2858860b4e9c44dba08193--maxissite.netlify.app/',
+    appLink: 'https://maxxisapp.netlify.app/#'
   }
 ];

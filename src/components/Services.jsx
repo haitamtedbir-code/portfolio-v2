@@ -132,6 +132,7 @@ function Word() {
   const ref = useRef(null)
   const videoRef = useRef(null)
   const visible = useInView(ref, { margin: '200px 0px' })
+  const near = useInView(ref, { margin: '1200px 0px', once: true })
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const scale = useTransform(p, [0, 0.5, 1], [1.06, 1.0, 1.06])
 
@@ -142,13 +143,13 @@ function Word() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (visible && !reduce) v.play().catch(() => {})
     else v.pause()
-  }, [visible])
+  }, [visible, near])
 
   return (
     <div ref={ref} className="relative isolate overflow-hidden">
       {/* Vidéo en arrière-plan, visible uniquement à travers les lettres */}
       <motion.video
-        ref={videoRef} src="/assets/services/bg.mp4" poster="/assets/services/bg.jpg"
+        ref={videoRef} src={near ? '/assets/services/bg.mp4' : undefined} poster="/assets/services/bg.jpg"
         muted loop playsInline preload="auto" aria-hidden="true" style={{ scale }}
         className="absolute inset-0 h-full w-full object-cover object-center [filter:brightness(.95)_contrast(1.08)_saturate(1.05)]"
       />

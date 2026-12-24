@@ -3,7 +3,7 @@ export const fallback = (e) => { e.currentTarget.onerror = null; e.currentTarget
 
 export const services = [
   {
-    label: 'IA & santé', title: 'IA appliquée à la santé', project: 'projet-0', img: '/assets/services/ai-health-v2.png',
+    label: 'IA & santé', title: 'IA appliquée à la santé', project: 'projet-0', img: '/assets/services/ai-health-v2.webp',
     text: 'De la consultation à la note structurée : je conçois des outils d’IA qui réduisent la charge administrative des praticiens.',
     points: [
       'Transcription audio vers notes cliniques structurées',
@@ -34,7 +34,7 @@ export const services = [
     ],
   },
   {
-    label: 'Produit', title: 'Produit digital, UX & vidéo', project: 'projet-3', img: '/assets/services/product-ux.jpg',
+    label: 'Produit', title: 'Produit digital, UX & vidéo', project: 'projet-3', img: '/assets/services/product-ux.webp',
     text: 'De l’idée au lancement : identité, expérience utilisateur et contenus vidéo pour faire vivre un produit.',
     points: [
       'Branding et identité visuelle',

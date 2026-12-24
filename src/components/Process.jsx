@@ -62,7 +62,7 @@ export default function Process() {
   const [dist, setDist] = useState(0)
   const imgs = useMemo(() => {
     const chosen = pick(process.length)
-    chosen[1] = '/assets/services/architecture-ia.jpg'
+    chosen[1] = '/assets/services/architecture-ia.webp'
     return chosen
   }, [])
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })

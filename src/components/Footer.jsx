@@ -58,7 +58,7 @@ export default function Footer() {
             </p>
           </div>
           <Magnetic strength={0.16}>
-            <a href="mailto:contact@haitamtedbir.com" className="group inline-flex items-center gap-4 rounded-full bg-accent px-6 py-4 font-semibold text-white shadow-lg shadow-accent/15 transition-colors hover:bg-white hover:text-ink">
+            <a href="mailto:haitam.tedbir@gmail.com" className="group inline-flex items-center gap-4 rounded-full bg-accent px-6 py-4 font-semibold text-white shadow-lg shadow-accent/15 transition-colors hover:bg-white hover:text-ink">
               <Mail className="h-4 w-4" aria-hidden="true" />
               Parlons de votre projet
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -97,7 +97,7 @@ export default function Footer() {
 
           <div>
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">Contact direct</h3>
-            <a href="mailto:contact@haitamtedbir.com" className="mt-5 inline-block text-white/75 transition-colors hover:text-accent">contact@haitamtedbir.com</a>
+            <a href="mailto:haitam.tedbir@gmail.com" className="mt-5 inline-block text-white/75 transition-colors hover:text-accent">haitam.tedbir@gmail.com</a>
             <p className="mt-3 text-xs leading-relaxed text-white/40">Disponible pour un stage, une collaboration ou un projet web.</p>
           </div>
         </div>
