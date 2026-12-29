@@ -7,3 +7,4 @@ Chiffres et captures : document « Passation Projet 5 v2 » (13/12/2026) et mesu
 - Volume total par seuils : 2 042,71 mL avant SubImage, 1 437,49 mL après.
 - Segmentation manuelle (15/12/2026, dice.py v3) : coupe 65, zone 40 × 40 (1 600 voxels de tissu) ; 323 voxels LCR, 123 SB, 1 154 SG (reste de la zone). Dice manuel : seuils 0,545 / 0,772 / 0,403 ; Otsu 0,637 / 0,682 / 0,389 ; k-moyennes 0,708 / 0,703 / 0,382.
 - Démonstration en direct : coupe 65 de MRHead.nrrd, masque recalculé en Python avec les réglages de la passation. Proche du masque MeVisLab, pas identique. Pourcentages de la coupe (seuils 7,9 / 82,3 / 9,8 % ; k-moyennes 22,1 / 52,5 / 25,5 %), pas du volume.
+- Images (25/12/2026) : captures de MeVisLab 5.0, réseau ss.mlab, coupe 65, les mêmes que dans la vidéo et le compte rendu. Les IRM masquées sont éclaircies pour la projection. L’histogramme est retracé en Python à partir des données après SubImage (pics à 73 et 92, creux à 83).
