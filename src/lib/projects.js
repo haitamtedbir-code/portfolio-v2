@@ -31,8 +31,8 @@ export const projects = [
     index: '/03 · IMAGERIE MÉDICALE & IA',
     title: 'Segmentation IRM cérébrale',
     subtitle: 'Segmentation des tissus cérébraux sur une IRM T1 : LCR, substance grise et substance blanche.',
-    img: '/projects/segmentation-irm/assets/img/carte.png',
-    desc: 'Projet de traitement d’images médicales consacré à la segmentation d’une IRM cérébrale T1 (volume MRHead.nrrd de 256 × 256 × 130 voxels). Le pipeline isole le cerveau, analyse son histogramme puis compare le seuillage, Otsu multiple et les k-moyennes pour distinguer le liquide céphalo-rachidien (LCR), la substance grise (SG) et la substance blanche (SB).',
+    img: '/assets/segmentation/carte.webp',
+    desc: 'Projet de traitement d’images médicales consacré à la segmentation d’une IRM cérébrale T1 (volume MRHead.nrrd de 256 × 256 × 130 voxels). Le pipeline isole le cerveau, analyse son histogramme puis compare le seuillage, Otsu multiple et les k-moyennes pour distinguer le liquide céphalo-rachidien (LCR), la substance grise (SG) et la substance blanche (SB). Projet réalisé avec Malak Mounir.',
     points: [
       'Construction d’un réseau de traitement dans MeVisLab : masque cérébral, histogramme et classification des tissus.',
       'Comparaison de trois approches : seuils d’intensité, Otsu multiple (3 seuils) et k-moyennes.',
